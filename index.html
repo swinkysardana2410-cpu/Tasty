@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tasty — Find Recipes, Meal Plans & Ingredients</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="topnav">
+  <span class="nav-brand">Tasty</span>
+  <div class="nav-tabs" id="navTabs">
+    <button class="nav-tab active" data-view="search">Discover</button>
+    <button class="nav-tab" data-view="saved">Saved <span class="nav-count" id="savedCount">0</span></button>
+    <button class="nav-tab" data-view="grocery">Grocery <span class="nav-count" id="groceryCount">0</span></button>
+  </div>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+</nav>
+
+<header class="hero" id="hero">
+  <h1>Tasty</h1>
+  <p class="tagline">Find recipes, meal plans, and ingredients — all in one place.</p>
+
+  <form id="searchForm" class="search-bar">
+    <select id="searchType" aria-label="Search type">
+      <option value="recipe">Recipe</option>
+      <option value="plan">Meal Plan</option>
+      <option value="ingredient">Ingredient</option>
+      <option value="pantry">Pantry Match</option>
+    </select>
+    <input type="text" id="searchInput"
+           placeholder="Try 'soup', 'pasta', 'salad', 'dessert'..."
+           autocomplete="off" />
+    <button type="submit">Search</button>
+  </form>
+
+  <div class="suggestions" id="suggestions">
+    <span>Try:</span>
+    <button type="button" data-term="soup">Soup</button>
+    <button type="button" data-term="pasta">Pasta</button>
+    <button type="button" data-term="salad">Salad</button>
+    <button type="button" data-term="dessert">Dessert</button>
+    <button type="button" data-term="breakfast">Breakfast</button>
+  </div>
+</header>
+
+<div class="filter-bar" id="filterBar" role="tablist" aria-label="Diet filter">
+  <button type="button" class="filter-btn active" data-diet="all">All</button>
+  <button type="button" class="filter-btn" data-diet="veg">
+    <span class="dot dot-veg"></span> Veg
+  </button>
+  <button type="button" class="filter-btn" data-diet="non-veg">
+    <span class="dot dot-nonveg"></span> Non-Veg
+  </button>
+  <button type="button" class="filter-btn" data-diet="vegan">
+    <span class="dot dot-vegan"></span> Vegan
+  </button>
+</div>
+
+<main id="results" class="results"></main>
+
+<div class="modal" id="modal" hidden aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-card" role="document">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+</div>
+
+<div class="cookmode" id="cookmode" hidden>
+  <button class="cookmode-close" id="cookmodeClose" aria-label="Close">&times;</button>
+  <div class="cookmode-inner">
+    <div class="cookmode-header">
+      <h2 id="cookmodeTitle">Recipe</h2>
+      <div class="cookmode-progress">Step <span id="cookmodeStep">1</span> of <span id="cookmodeTotal">1</span></div>
+    </div>
+    <div class="cookmode-step" id="cookmodeStepText"></div>
+    <div class="cookmode-timer" id="cookmodeTimer"></div>
+    <div class="cookmode-nav">
+      <button id="cookmodePrev">← Previous</button>
+      <button id="cookmodeNext">Next →</button>
+    </div>
+  </div>
+</div>
+
+<div class="subpop" id="subpop" hidden></div>
+
+<footer>
+  <p>Made with love &amp; good taste.</p>
+</footer>
+
+<script src="recipes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
